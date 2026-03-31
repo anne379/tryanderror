@@ -1,0 +1,31 @@
+{
+  "name": "passco-backend",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@clerk/clerk-sdk-node": "^4.13.23",
+    "@google/generative-ai": "^0.24.1",
+    "@rolldown/binding-darwin-arm64": "^1.0.0-rc.12",
+    "@supabase/supabase-js": "^2.77.0",
+    "@tailwindcss/vite": "^4.2.2",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-mongo-sanitize": "^2.2.0",
+    "express-rate-limit": "^8.3.2",
+    "express-validator": "^7.3.1",
+    "generative-ai": "^0.1.4",
+    "helmet": "^8.1.0",
+    "hpp": "^0.2.3",
+    "jsonwebtoken": "^9.0.3",
+    "resend": "^6.10.0",
+    "supabase-js": "^0.0.1-security",
+    "tailwindcss": "^4.2.2"
+  }
+}

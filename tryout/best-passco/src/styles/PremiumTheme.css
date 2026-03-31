@@ -1,0 +1,957 @@
+:root {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-2: #f8faff;
+  --text: #111827;
+  --muted: #667085;
+  --line: #e6eaf2;
+  --primary: #1e3a8a;
+  --primary-2: #1e40af;
+  --success: #0ea66e;
+  --danger: #ef4444;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.14);
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: radial-gradient(1200px 400px at 80% -10%, #e9ecff 0%, rgba(233, 236, 255, 0) 60%), var(--bg);
+  color: var(--text);
+}
+
+/* Shared shell */
+.App {
+  min-height: 100vh;
+}
+
+/* Intro/Auth */
+.examprep-container {
+  background: radial-gradient(900px 500px at 15% 20%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(145deg, #3c40c6 0%, #5b44df 55%, #8456eb 100%) !important;
+}
+
+.form-card {
+  border-radius: 24px !important;
+  box-shadow: var(--shadow-lg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+}
+
+.title {
+  letter-spacing: -0.03em !important;
+}
+
+.form-input,
+.form-select {
+  border-color: var(--line) !important;
+  border-radius: var(--radius-md) !important;
+  background: var(--surface) !important;
+}
+
+.form-input:focus,
+.form-select:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12) !important;
+}
+
+.get-started-btn,
+.hero-cta-btn,
+.cta-pro,
+.mock-button.primary,
+.start-quiz-button,
+.start-section-button,
+.nav-button.primary,
+.action-button.primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2)) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.28) !important;
+}
+
+.get-started-btn:hover,
+.hero-cta-btn:hover,
+.cta-pro:hover,
+.mock-button.primary:hover,
+.start-quiz-button:hover,
+.start-section-button:hover,
+.nav-button.primary:hover,
+.action-button.primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+}
+
+/* Dashboard */
+.exam-container {
+  background: transparent !important;
+}
+
+.exam-header {
+  background: linear-gradient(140deg, #ffffff 0%, #f4f6ff 100%) !important;
+  color: var(--text) !important;
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.logo {
+  color: var(--text) !important;
+}
+
+.welcome-section,
+.content-area,
+.stat-card,
+.performance-card,
+.activity-list,
+.subject-card,
+.mock-option,
+.no-data-message,
+.question-card,
+.passage-card,
+.instruction-card,
+.detailed-results,
+.score-summary,
+.pricing-card {
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.welcome-section::before {
+  background: linear-gradient(90deg, #1d4ed8, #1e40af) !important;
+}
+
+.content-area,
+.subject-card,
+.mock-option,
+.stat-card,
+.performance-card {
+  background: var(--surface) !important;
+}
+
+.subject-card:hover,
+.mock-option:hover,
+.stat-card:hover,
+.performance-card:hover {
+  border-color: #c8cff9 !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.nav-tab {
+  border-radius: 999px !important;
+  border-color: var(--line) !important;
+  background: var(--surface) !important;
+}
+
+.nav-tab.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2)) !important;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25) !important;
+}
+
+/* Pricing */
+.pricing-container {
+  background: radial-gradient(900px 500px at 5% -5%, rgba(136, 122, 255, 0.2) 0%, rgba(136, 122, 255, 0) 65%),
+    radial-gradient(1000px 500px at 95% 105%, rgba(217, 70, 239, 0.12) 0%, rgba(217, 70, 239, 0) 60%),
+    #0f172a !important;
+}
+
+.pricing-card {
+  background: rgba(15, 23, 42, 0.68) !important;
+}
+
+.pricing-card.popular {
+  border-color: rgba(37, 99, 235, 0.9) !important;
+}
+
+.popular-badge {
+  background: linear-gradient(135deg, #1d4ed8, #1e3a8a) !important;
+}
+
+.feature-icon.pro,
+.tier-icon-pro {
+  color: #3b82f6 !important;
+}
+
+/* Question flow */
+.question-practice-container {
+  background: transparent !important;
+}
+
+.question-card,
+.passage-card,
+.instruction-card,
+.progress-container,
+.quiz-instructions-container {
+  background: var(--surface) !important;
+}
+
+.progress-container,
+.instruction-card,
+.question-card,
+.passage-card,
+.detailed-results,
+.score-summary {
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.quiz-instructions-container {
+  border-color: #c7d2fe !important;
+  background: linear-gradient(180deg, #f8faff, #eef2ff) !important;
+}
+
+.option {
+  border-color: var(--line) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.option:hover,
+.option.selected {
+  border-color: #b8b6ff !important;
+  background: #f6f5ff !important;
+}
+
+.radio-button.selected {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+.back-button,
+.action-button.secondary,
+.nav-button:not(.primary),
+.retry-button {
+  border-radius: 12px !important;
+}
+
+.back-button,
+.action-button.secondary,
+.nav-button:not(.primary) {
+  background: #f6f8fc !important;
+  border: 1px solid var(--line) !important;
+  color: #243049 !important;
+}
+
+.subject-title,
+.section-title,
+.results-title h1,
+.instruction-title,
+.welcome-title,
+.performance-title,
+.activity-title {
+  letter-spacing: -0.02em;
+}
+
+/* Premium subtle motion */
+.subject-card,
+.mock-option,
+.stat-card,
+.performance-card,
+.pricing-card,
+.question-card,
+.action-button,
+.nav-button,
+.back-button,
+.get-started-btn {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease !important;
+}
+
+/* -------------------- Phase 3/4: Remaining screens -------------------- */
+
+/* Year + type selection screens */
+.practice-container,
+.mock-exam-year-container,
+.mock-exam-subjects-container,
+.results-screen,
+.theory-results-container,
+.results-container,
+.review-container,
+.mock-exam-question-container {
+  background: radial-gradient(900px 380px at 100% -10%, #eaecff 0%, rgba(234, 236, 255, 0) 70%), var(--bg) !important;
+}
+
+.practice-card,
+.year-selection-card,
+.summary-card,
+.question-review-card,
+.theory-question-card,
+.marking-scheme-card,
+.score-card,
+.quick-nav-grid,
+.theory-quick-nav {
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.practice-title,
+.year-selection-title,
+.results-title,
+.analysis-title,
+.questions-review h2 {
+  letter-spacing: -0.02em;
+}
+
+.dropdown,
+.year-selection-select,
+.question-selector {
+  border-color: var(--line) !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+}
+
+.dropdown-open,
+.year-selection-select:focus,
+.question-selector:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12) !important;
+}
+
+.start-button.enabled,
+.continue-button,
+.review-button,
+.action-button.retake-btn,
+.action-button.dashboard-btn,
+.retake-button,
+.back-button-primary,
+.review-nav-button.next,
+.nav-button.next {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2)) !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.24) !important;
+}
+
+.start-button.disabled,
+.continue-button.disabled {
+  background: #e6eaf2 !important;
+  color: #98a2b3 !important;
+}
+
+/* Mock exam + review shell */
+.header,
+.results-header,
+.review-header,
+.question-header {
+  background: linear-gradient(140deg, #ffffff 0%, #f5f7ff 100%) !important;
+  color: var(--text) !important;
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.app-title,
+.question-exam-title,
+.review-title,
+.results-title-section h1 {
+  color: var(--text) !important;
+  text-shadow: none !important;
+}
+
+.question-subtitle,
+.review-subtitle,
+.results-subtitle,
+.results-title-section p {
+  color: var(--muted) !important;
+  text-shadow: none !important;
+}
+
+.timer-badge,
+.review-score-badge,
+.grade-display {
+  background: linear-gradient(135deg, #16a34a, #0ea66e) !important;
+  color: #fff !important;
+}
+
+.timer-badge.warning {
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+}
+
+/* Question/answer cards */
+.question-text-box,
+.question-review-text,
+.theory-question-text,
+.question-text,
+.user-answer,
+.explanation-section,
+.theory-answer-content,
+.user-answer-box,
+.marking-scheme-text,
+.theory-note {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+}
+
+.option-review,
+.mcq-option-label {
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+}
+
+.option-review.user-correct-answer,
+.option-review.correct-answer,
+.breakdown-item.correct,
+.answer-status-badge.correct,
+.answer-status-badge.answered {
+  background: #ecfdf3 !important;
+  border-color: #bbf7d0 !important;
+}
+
+.option-review.user-wrong-answer,
+.breakdown-item.incorrect,
+.answer-status-badge.incorrect {
+  background: #fff1f2 !important;
+  border-color: #fecdd3 !important;
+}
+
+.answer-status-badge.unanswered,
+.breakdown-item.unanswered {
+  background: #f8fafc !important;
+  border-color: #e5e7eb !important;
+}
+
+/* Navigation chips and grids */
+.quick-nav-button,
+.theory-nav-button,
+.navigator-button {
+  border-radius: 12px !important;
+  border: 1px solid #e3e8f2 !important;
+}
+
+.quick-nav-button.current,
+.theory-nav-button.current,
+.navigator-button.current {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2)) !important;
+  color: #fff !important;
+}
+
+.quick-nav-button.correct,
+.theory-nav-button.answered,
+.navigator-button.answered {
+  background: #ecfdf3 !important;
+  color: #166534 !important;
+}
+
+.quick-nav-button.unanswered,
+.theory-nav-button.unanswered,
+.navigator-button.unanswered {
+  background: #f4f6fb !important;
+  color: #667085 !important;
+}
+
+/* Mock subject cards and year cards */
+.subject-card,
+.year-selection-card {
+  background: linear-gradient(145deg, #ffffff 0%, #f8faff 100%) !important;
+}
+
+.subject-icon-bg,
+.year-selection-icon-bg,
+.score-card-icon {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2)) !important;
+}
+
+/* Theory feedback panel polish */
+.ai-feedback-section {
+  background: linear-gradient(145deg, #f5f8ff 0%, #eef2ff 100%) !important;
+  border-left: 4px solid var(--primary) !important;
+}
+
+.feedback-text,
+.feedback-strengths,
+.feedback-improvements {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.feedback-strengths h4 {
+  color: #15803d !important;
+}
+
+.feedback-improvements h4 {
+  color: #b45309 !important;
+}
+
+/* Card heading/text visibility hardening */
+.subject-card .subject-title,
+.mock-option .mock-title,
+.stat-card .stat-title,
+.performance-card .performance-subject,
+.quiz-type-card .quiz-type-header h5,
+.question-card .question-header h2,
+.instruction-card .instruction-title,
+.score-card .score-card-title,
+.pricing-card .tier-name,
+.practice-card .practice-title,
+.year-selection-card .year-selection-title,
+.question-review-card .question-number,
+.theory-question-card .user-answer-title {
+  color: #0f172a !important;
+}
+
+.subject-card .subject-description,
+.mock-option .mock-description,
+.stat-card .stat-subtitle,
+.performance-card .stat-label,
+.practice-card .practice-description,
+.year-selection-card .year-selection-subtitle,
+.pricing-card .tier-description {
+  color: #475467 !important;
+}
+
+/* Theme toggle button */
+.theme-toggle-button {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1200;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid #d9e1f0;
+  background: #ffffff;
+  color: #374151;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.25);
+}
+
+.theme-toggle-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* -------------------- Final polish: motion, focus, dark mode -------------------- */
+
+/* Consistent focus states for keyboard users */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.subject-card:focus-visible,
+.nav-tab:focus-visible,
+.action-button:focus-visible,
+.navigator-button:focus-visible,
+.quick-nav-button:focus-visible,
+.theory-nav-button:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.35);
+  outline-offset: 2px;
+}
+
+/* Subtle entrance animation to add premium feel */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content-area,
+.practice-card,
+.year-selection-card,
+.question-card,
+.score-card,
+.question-review-card,
+.theory-question-card,
+.marking-scheme-card,
+.pricing-card,
+.welcome-section {
+  animation: riseIn 0.35s ease-out;
+}
+
+/* tactile press effect */
+.get-started-btn:active,
+.nav-button:active,
+.action-button:active,
+.upgrade-btn:active,
+.review-button:active,
+.start-button.enabled:active,
+.continue-button:active {
+  transform: translateY(0) scale(0.99) !important;
+}
+
+/* Slightly better text contrast for muted text on light backgrounds */
+.subtitle,
+.practice-description,
+.subject-description,
+.results-subtitle,
+.question-preview,
+.stat-subtitle,
+.tier-description {
+  color: #5f6b7f !important;
+}
+
+/* Respect reduced motion settings */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Automatic dark mode with system preference */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1220;
+    --surface: #0f1728;
+    --surface-2: #111c31;
+    --text: #e5ecf9;
+    --muted: #98a4ba;
+    --line: #22304b;
+    --primary: #60a5fa;
+    --primary-2: #1d4ed8;
+  }
+
+  body {
+    background: radial-gradient(1200px 400px at 80% -10%, rgba(92, 92, 255, 0.18) 0%, rgba(92, 92, 255, 0) 60%), var(--bg);
+    color: var(--text);
+  }
+
+  .exam-header,
+  .header,
+  .results-header,
+  .review-header,
+  .question-header {
+    background: linear-gradient(140deg, #0f1728 0%, #13213a 100%) !important;
+    border-bottom-color: var(--line) !important;
+  }
+
+  .logo,
+  .app-title,
+  .question-exam-title,
+  .review-title,
+  .results-title-section h1 {
+    color: var(--text) !important;
+  }
+
+  .welcome-section,
+  .content-area,
+  .subject-card,
+  .mock-option,
+  .stat-card,
+  .performance-card,
+  .activity-list,
+  .practice-card,
+  .year-selection-card,
+  .question-card,
+  .instruction-card,
+  .summary-card,
+  .score-card,
+  .question-review-card,
+  .theory-question-card,
+  .marking-scheme-card,
+  .quick-nav-grid,
+  .theory-quick-nav,
+  .detailed-results,
+  .pricing-card {
+    background: var(--surface) !important;
+    border-color: var(--line) !important;
+    color: var(--text) !important;
+  }
+
+  .question-text-box,
+  .question-review-text,
+  .theory-question-text,
+  .question-text,
+  .user-answer,
+  .explanation-section,
+  .theory-answer-content,
+  .user-answer-box,
+  .marking-scheme-text,
+  .theory-note,
+  .subject-stats,
+  .quiz-instructions-container,
+  .dropdown,
+  .year-selection-select,
+  .question-selector {
+    background: var(--surface-2) !important;
+    border-color: var(--line) !important;
+    color: var(--text) !important;
+  }
+
+  .option,
+  .option-review,
+  .mcq-option-label,
+  .nav-tab,
+  .back-button,
+  .nav-button:not(.primary),
+  .action-button.secondary {
+    background: #121f36 !important;
+    border-color: #2a3a58 !important;
+    color: var(--text) !important;
+  }
+
+  .option:hover,
+  .option.selected,
+  .mcq-option-label:hover,
+  .mcq-option-label.selected {
+    background: #172746 !important;
+    border-color: #40548a !important;
+  }
+
+  .subtitle,
+  .practice-description,
+  .subject-description,
+  .results-subtitle,
+  .question-preview,
+  .stat-subtitle,
+  .tier-description {
+    color: var(--muted) !important;
+  }
+}
+
+/* Manual dark-mode override (persisted toggle) */
+:root[data-theme='dark'] {
+  --bg: #0b1220;
+  --surface: #0f1728;
+  --surface-2: #111c31;
+  --text: #e5ecf9;
+  --muted: #98a4ba;
+  --line: #22304b;
+  --primary: #60a5fa;
+  --primary-2: #1d4ed8;
+}
+
+:root[data-theme='dark'] body {
+  background: radial-gradient(1200px 400px at 80% -10%, rgba(92, 92, 255, 0.18) 0%, rgba(92, 92, 255, 0) 60%), var(--bg);
+  color: var(--text);
+}
+
+:root[data-theme='dark'] .exam-header,
+:root[data-theme='dark'] .header,
+:root[data-theme='dark'] .results-header,
+:root[data-theme='dark'] .review-header,
+:root[data-theme='dark'] .question-header {
+  background: linear-gradient(140deg, #0f1728 0%, #13213a 100%) !important;
+  border-bottom-color: var(--line) !important;
+}
+
+:root[data-theme='dark'] .welcome-section,
+:root[data-theme='dark'] .content-area,
+:root[data-theme='dark'] .subject-card,
+:root[data-theme='dark'] .mock-option,
+:root[data-theme='dark'] .stat-card,
+:root[data-theme='dark'] .performance-card,
+:root[data-theme='dark'] .activity-list,
+:root[data-theme='dark'] .practice-card,
+:root[data-theme='dark'] .year-selection-card,
+:root[data-theme='dark'] .question-card,
+:root[data-theme='dark'] .instruction-card,
+:root[data-theme='dark'] .summary-card,
+:root[data-theme='dark'] .score-card,
+:root[data-theme='dark'] .question-review-card,
+:root[data-theme='dark'] .theory-question-card,
+:root[data-theme='dark'] .marking-scheme-card,
+:root[data-theme='dark'] .quick-nav-grid,
+:root[data-theme='dark'] .theory-quick-nav,
+:root[data-theme='dark'] .detailed-results,
+:root[data-theme='dark'] .pricing-card {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  color: var(--text) !important;
+}
+
+:root[data-theme='dark'] .question-text-box,
+:root[data-theme='dark'] .question-review-text,
+:root[data-theme='dark'] .theory-question-text,
+:root[data-theme='dark'] .question-text,
+:root[data-theme='dark'] .user-answer,
+:root[data-theme='dark'] .explanation-section,
+:root[data-theme='dark'] .theory-answer-content,
+:root[data-theme='dark'] .user-answer-box,
+:root[data-theme='dark'] .marking-scheme-text,
+:root[data-theme='dark'] .theory-note,
+:root[data-theme='dark'] .subject-stats,
+:root[data-theme='dark'] .quiz-instructions-container,
+:root[data-theme='dark'] .dropdown,
+:root[data-theme='dark'] .year-selection-select,
+:root[data-theme='dark'] .question-selector {
+  background: var(--surface-2) !important;
+  border-color: var(--line) !important;
+  color: var(--text) !important;
+}
+
+:root[data-theme='dark'] .theme-toggle-button {
+  background: #13213a;
+  border-color: #2b3f61;
+  color: #e5ecf9;
+}
+
+/* Card heading/text visibility in dark mode */
+:root[data-theme='dark'] .subject-card .subject-title,
+:root[data-theme='dark'] .mock-option .mock-title,
+:root[data-theme='dark'] .stat-card .stat-title,
+:root[data-theme='dark'] .performance-card .performance-subject,
+:root[data-theme='dark'] .quiz-type-card .quiz-type-header h5,
+:root[data-theme='dark'] .question-card .question-header h2,
+:root[data-theme='dark'] .instruction-card .instruction-title,
+:root[data-theme='dark'] .score-card .score-card-title,
+:root[data-theme='dark'] .pricing-card .tier-name,
+:root[data-theme='dark'] .practice-card .practice-title,
+:root[data-theme='dark'] .year-selection-card .year-selection-title,
+:root[data-theme='dark'] .question-review-card .question-number,
+:root[data-theme='dark'] .theory-question-card .user-answer-title {
+  color: #e6edf9 !important;
+}
+
+:root[data-theme='dark'] .subject-card .subject-description,
+:root[data-theme='dark'] .mock-option .mock-description,
+:root[data-theme='dark'] .stat-card .stat-subtitle,
+:root[data-theme='dark'] .performance-card .stat-label,
+:root[data-theme='dark'] .practice-card .practice-description,
+:root[data-theme='dark'] .year-selection-card .year-selection-subtitle,
+:root[data-theme='dark'] .pricing-card .tier-description {
+  color: #a8b3c8 !important;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Force bright light theme globally (except pricing/plans screens)       */
+/* ---------------------------------------------------------------------- */
+
+.landing-container,
+.examprep-container,
+.exam-container,
+.practice-container,
+.mock-exam-subjects-container,
+.mock-exam-year-container,
+.mock-exam-question-container,
+.question-practice-container,
+.results-container,
+.review-container,
+.results-screen,
+.theory-results-container {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+.background-overlay {
+  display: none !important;
+}
+
+.landing-nav,
+.exam-header,
+.header,
+.results-header,
+.review-header,
+.question-header {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+}
+
+.logo,
+.app-title,
+.nav-logo-text,
+.question-exam-title,
+.review-title,
+.results-title-section h1,
+.title,
+.hero-title {
+  color: #0f172a !important;
+  text-shadow: none !important;
+}
+
+.subtitle,
+.hero-subtitle,
+.question-subtitle,
+.review-subtitle,
+.results-subtitle,
+.results-title-section p {
+  color: #475467 !important;
+  text-shadow: none !important;
+}
+
+.form-card,
+.content-area,
+.welcome-section,
+.subject-card,
+.mock-option,
+.stat-card,
+.performance-card,
+.activity-list,
+.practice-card,
+.year-selection-card,
+.question-card,
+.instruction-card,
+.summary-card,
+.score-card,
+.question-review-card,
+.theory-question-card,
+.marking-scheme-card,
+.quick-nav-grid,
+.theory-quick-nav,
+.detailed-results,
+.progress-container,
+.question-navigator-card,
+.quiz-instructions-container {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  color: #0f172a !important;
+}
+
+.subject-title,
+.mock-title,
+.stat-title,
+.section-title,
+.welcome-title,
+.performance-title,
+.activity-title,
+.practice-title,
+.year-selection-title,
+.instruction-title,
+.score-card-title,
+.question-header h2,
+.question-number {
+  color: #0f172a !important;
+}
+
+.subject-description,
+.mock-description,
+.practice-description,
+.year-selection-subtitle,
+.welcome-subtitle,
+.stat-subtitle,
+.activity-date,
+.question-preview,
+.tier-description {
+  color: #475467 !important;
+}
+
+.option,
+.option-review,
+.mcq-option-label,
+.dropdown,
+.year-selection-select,
+.question-selector,
+.form-input,
+.form-select,
+.theory-textarea {
+  background: #ffffff !important;
+  border: 1px solid #d8e0ea !important;
+  color: #0f172a !important;
+}
+
+.theme-toggle-button {
+  background: #ffffff !important;
+  color: #334155 !important;
+  border-color: #d8e0ea !important;
+}
