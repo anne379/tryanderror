@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { HiEye, HiEyeOff } from 'react-icons/hi';
+import AuthShell from './AuthShell';
 import '../styles/Intro.css';
-
-
 
 const Auth = ({ onAuthSuccess }) => {
   const navigate = useNavigate();
@@ -27,17 +26,20 @@ const Auth = ({ onAuthSuccess }) => {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       [name]: value
     }));
+  };
+
+  const handleGooglePlaceholder = () => {
+    setError('Google sign-in is coming soon. Please continue with email for now.');
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setLoading(true);
-
 
     if (!formData.email || !formData.password) {
       setError('Please fill in all required fields');
@@ -46,7 +48,6 @@ const Auth = ({ onAuthSuccess }) => {
     }
 
     if (!isLogin) {
-      // Additional validation for signup
       if (!formData.firstName || !formData.lastName || !formData.yearsOfStudy) {
         setError('Please fill in all required fields');
         setLoading(false);
@@ -69,7 +70,6 @@ const Auth = ({ onAuthSuccess }) => {
 
     try {
       if (isLogin) {
-
         const response = await fetch(`${API_BASE_URL}/login`, {
           method: 'POST',
           headers: {
@@ -90,7 +90,6 @@ const Auth = ({ onAuthSuccess }) => {
           return;
         }
 
-
         const userData = {
           ...data.user,
           token: data.token,
@@ -98,9 +97,7 @@ const Auth = ({ onAuthSuccess }) => {
         };
 
         onAuthSuccess(userData);
-
       } else {
-
         const response = await fetch(`${API_BASE_URL}/signup`, {
           method: 'POST',
           headers: {
@@ -124,7 +121,6 @@ const Auth = ({ onAuthSuccess }) => {
           setLoading(false);
           return;
         }
-
 
         const userData = {
           ...data.user,
@@ -155,203 +151,225 @@ const Auth = ({ onAuthSuccess }) => {
     });
   };
 
-  return (
-    <div className="examprep-container">
-      <div className="background-overlay"></div>
+  const title = isLogin
+    ? 'Welcome back to Lumi'
+    : 'Create your Lumi account';
 
-      <div className="content-wrapper">
-        <div className="logo">
-          <img src="/lumi-logo.png" alt="Lumi Logo" className="auth-logo-image" />
+  const subtitle = isLogin
+    ? 'Sign in to continue your focused WASSCE preparation with practice, mock exams, and progress tracking in one place.'
+    : 'Start with a free account and build a calmer, more structured exam routine from your first session.';
+
+  return (
+    <AuthShell
+      badge={isLogin ? 'Welcome back' : 'Create your account'}
+      title={title}
+      subtitle={subtitle}
+      screenClassName={isLogin ? '' : 'auth-screen-signup'}
+    >
+      <div className="auth-entry">
+        <div className="auth-actions-stack">
+          <button
+            type="button"
+            className="google-signin-btn"
+            onClick={handleGooglePlaceholder}
+            disabled={loading}
+          >
+            <span className="google-icon" aria-hidden="true">
+              <span className="google-mark">G</span>
+            </span>
+            <span>Continue with Google</span>
+          </button>
+
+          <div className="divider">
+            <span>or continue with email</span>
+          </div>
         </div>
 
-        <h1 className="title">
-          {isLogin ? 'Welcome back to' : 'Join'} <span className="highlight">Lumi</span>
-        </h1>
-        <p className="subtitle auth-subtitle">
-          {isLogin
-            ? 'Sign in to continue your learning journey'
-            : 'Create your account and start preparing for success'
-          }
-        </p>
-
-        <div className="form-card">
-          <form onSubmit={handleSubmit}>
-            {error && (
-              <div className="error-message">
-                {error}
-              </div>
-            )}
-
-            {!isLogin && (
-              <>
-                <div className="form-group">
-                  <label className="form-label">First Name *</label>
-                  <input
-                    type="text"
-                    name="firstName"
-                    className={`form-input ${error && !formData.firstName ? 'error' : ''}`}
-                    placeholder="Enter your first name"
-                    value={formData.firstName}
-                    onChange={handleInputChange}
-                    disabled={loading}
-                    required
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label className="form-label">Last Name *</label>
-                  <input
-                    type="text"
-                    name="lastName"
-                    className={`form-input ${error && !formData.lastName ? 'error' : ''}`}
-                    placeholder="Enter your last name"
-                    value={formData.lastName}
-                    onChange={handleInputChange}
-                    disabled={loading}
-                    required
-                  />
-                </div>
-              </>
-            )}
-
-            <div className="form-group">
-              <label className="form-label">Email Address *</label>
-              <input
-                type="email"
-                name="email"
-                className={`form-input ${error && !formData.email ? 'error' : ''}`}
-                placeholder="Enter your email address"
-                value={formData.email}
-                onChange={handleInputChange}
-                disabled={loading}
-                required
-              />
+        <form onSubmit={handleSubmit} className="auth-form">
+          {error && (
+            <div className="error-message">
+              {error}
             </div>
+          )}
 
-            <div className="form-group">
-              <label className="form-label">Password *</label>
-              <div className="password-input-wrap">
+          {!isLogin && (
+            <div className="auth-name-grid">
+              <div className="form-group">
+                <label className="form-label" htmlFor="firstName">First name</label>
                 <input
-                  type={showPassword ? "text" : "password"}
-                  name="password"
-                  className={`form-input password-input ${error && !formData.password ? 'error' : ''}`}
-                  placeholder={isLogin ? "Enter your password" : "Create a strong password"}
-                  value={formData.password}
+                  id="firstName"
+                  type="text"
+                  name="firstName"
+                  className={`form-input ${error && !formData.firstName ? 'error' : ''}`}
+                  placeholder="First name"
+                  value={formData.firstName}
                   onChange={handleInputChange}
                   disabled={loading}
                   required
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="password-toggle-btn"
-                  disabled={loading}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                >
-                  {showPassword ? <HiEyeOff /> : <HiEye />}
-                </button>
               </div>
 
-              {isLogin && (
-                <div className="forgot-password-row">
-                  <button
-                    type="button"
-                    onClick={() => navigate('/forgot-password')}
-                    className="forgot-password-btn"
-                  >
-                    Forgot Password?
-                  </button>
-                </div>
-              )}
+              <div className="form-group">
+                <label className="form-label" htmlFor="lastName">Last name</label>
+                <input
+                  id="lastName"
+                  type="text"
+                  name="lastName"
+                  className={`form-input ${error && !formData.lastName ? 'error' : ''}`}
+                  placeholder="Last name"
+                  value={formData.lastName}
+                  onChange={handleInputChange}
+                  disabled={loading}
+                  required
+                />
+              </div>
+            </div>
+          )}
+
+          <div className="form-group">
+            <label className="form-label" htmlFor="email">Email address</label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              className={`form-input ${error && !formData.email ? 'error' : ''}`}
+              placeholder="Email address"
+              value={formData.email}
+              onChange={handleInputChange}
+              disabled={loading}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label className="form-label" htmlFor="password">Password</label>
+            <div className="password-input-wrap">
+              <input
+                id="password"
+                type={showPassword ? 'text' : 'password'}
+                name="password"
+                className={`form-input password-input ${error && !formData.password ? 'error' : ''}`}
+                placeholder={isLogin ? 'Password' : 'Create password'}
+                value={formData.password}
+                onChange={handleInputChange}
+                disabled={loading}
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="password-toggle-btn"
+                disabled={loading}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? <HiEyeOff /> : <HiEye />}
+              </button>
             </div>
 
-            {!isLogin && (
-              <>
-                <div className="form-group">
-                  <label className="form-label">Confirm Password *</label>
-                  <div className="password-input-wrap">
-                    <input
-                      type={showConfirmPassword ? "text" : "password"}
-                      name="confirmPassword"
-                      className={`form-input password-input ${error && formData.password !== formData.confirmPassword ? 'error' : ''}`}
-                      placeholder="Confirm your password"
-                      value={formData.confirmPassword}
-                      onChange={handleInputChange}
-                      disabled={loading}
-                      required
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                      className="password-toggle-btn"
-                      disabled={loading}
-                      aria-label={showConfirmPassword ? "Hide password" : "Show password"}
-                    >
-                      {showConfirmPassword ? <HiEyeOff /> : <HiEye />}
-                    </button>
-                  </div>
-                </div>
+            {isLogin && (
+              <div className="forgot-password-row">
+                <button
+                  type="button"
+                  onClick={() => navigate('/forgot-password')}
+                  className="forgot-password-btn"
+                >
+                  Forgot password?
+                </button>
+              </div>
+            )}
+          </div>
 
-                <div className="form-group">
-                  <label className="form-label">Years of Study *</label>
-                  <select
-                    name="yearsOfStudy"
-                    className={`form-input ${error && !formData.yearsOfStudy ? 'error' : ''}`}
-                    value={formData.yearsOfStudy}
+          {!isLogin && (
+            <>
+              <div className="form-group">
+                <label className="form-label" htmlFor="confirmPassword">Confirm password</label>
+                <div className="password-input-wrap">
+                  <input
+                    id="confirmPassword"
+                    type={showConfirmPassword ? 'text' : 'password'}
+                    name="confirmPassword"
+                    className={`form-input password-input ${error && formData.password !== formData.confirmPassword ? 'error' : ''}`}
+                    placeholder="Confirm password"
+                    value={formData.confirmPassword}
                     onChange={handleInputChange}
                     disabled={loading}
                     required
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    className="password-toggle-btn"
+                    disabled={loading}
+                    aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                   >
-                    <option value="">Select your current level</option>
-                    <option value="SHS1">SHS 1 (Senior High School 1)</option>
-                    <option value="SHS2">SHS 2 (Senior High School 2)</option>
-                    <option value="SHS3">SHS 3 (Senior High School 3)</option>
-                  </select>
+                    {showConfirmPassword ? <HiEyeOff /> : <HiEye />}
+                  </button>
                 </div>
-              </>
-            )}
+              </div>
 
-            <button
-              type="submit"
-              className={`get-started-btn ${loading ? 'loading' : ''}`}
-              disabled={loading}
-            >
-              {loading ? (isLogin ? 'Signing In...' : 'Creating Account...') : (isLogin ? 'Sign In' : 'Create Account')}
-            </button>
-          </form>
+              <div className="form-group">
+                <label className="form-label" htmlFor="yearsOfStudy">Years of study</label>
+                <select
+                  id="yearsOfStudy"
+                  name="yearsOfStudy"
+                  className={`form-select ${error && !formData.yearsOfStudy ? 'error' : ''}`}
+                  value={formData.yearsOfStudy}
+                  onChange={handleInputChange}
+                  disabled={loading}
+                  required
+                >
+                  <option value="">Select your level</option>
+                  <option value="SHS1">SHS 1</option>
+                  <option value="SHS2">SHS 2</option>
+                  <option value="SHS3">SHS 3</option>
+                </select>
+              </div>
+            </>
+          )}
 
-          <div className="auth-toggle">
-            {isLogin ? (
-              <p>
-                Don't have an account?{' '}
-                <button
-                  type="button"
-                  className="toggle-btn"
-                  onClick={toggleAuthMode}
-                  disabled={loading}
-                >
-                  Sign up
-                </button>
-              </p>
-            ) : (
-              <p>
-                Already have an account?{' '}
-                <button
-                  type="button"
-                  className="toggle-btn"
-                  onClick={toggleAuthMode}
-                  disabled={loading}
-                >
-                  Sign in
-                </button>
-              </p>
-            )}
-          </div>
+          <button
+            type="submit"
+            className={`get-started-btn ${loading ? 'loading' : ''}`}
+            disabled={loading}
+          >
+            {loading ? (isLogin ? 'Signing in...' : 'Creating account...') : (isLogin ? 'Continue with email' : 'Create account')}
+          </button>
+        </form>
+
+        <p className="terms-note">
+          By {isLogin ? 'signing in' : 'creating an account'}, I agree to Lumi&apos;s <a href="#0">Terms</a>, <a href="#0">Privacy Policy</a>, and <a href="#0">Cookie Notice</a>.
+        </p>
+
+        <div className="auth-toggle">
+          {isLogin ? (
+            <p>
+              New to Lumi?{' '}
+              <button
+                type="button"
+                className="toggle-btn"
+                onClick={toggleAuthMode}
+                disabled={loading}
+              >
+                Create an account
+              </button>
+            </p>
+          ) : (
+            <p>
+              Already have an account?{' '}
+              <button
+                type="button"
+                className="toggle-btn"
+                onClick={toggleAuthMode}
+                disabled={loading}
+              >
+                Sign in
+              </button>
+            </p>
+          )}
         </div>
       </div>
-
-
-    </div>
+    </AuthShell>
   );
 };
 

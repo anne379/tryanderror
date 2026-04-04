@@ -1,17 +1,25 @@
 import React, { useState, useEffect } from 'react';
-import { HiAcademicCap, HiMoon, HiSun } from 'react-icons/hi';
+import { HiMoon, HiSun } from 'react-icons/hi';
 import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate, useParams, useLocation } from 'react-router-dom';
 import Auth from './components/Auth';
 import ForgotPassword from './components/ForgotPassword';
 import ResetPassword from './components/ResetPassword';
 import ExamPrepGhana from './components/DashBoard';
+import Onboarding from './components/Onboarding';
 import PracticeByYear from './components/YearDropDown';
 import QuestionPractice from './components/QuestionPractice';
 import { MockExamSubjects, MockExamYear, MockExamQuestion } from './components/MockExam';
 import { MockExamResults } from './components/MockResultScreen';
 import Pricing from './components/Pricing';
 import Intro from './components/Intro';
+import { getOnboardingForUser, hasCompletedOnboarding, saveOnboardingForUser } from './utils/onboardingStorage';
 import './styles/PremiumTheme.css';
+
+const THEME_STORAGE_KEY = 'lumiTheme';
+const syncThemeToDom = (nextTheme) => {
+  document.documentElement.setAttribute('data-theme', nextTheme);
+  document.documentElement.style.colorScheme = nextTheme;
+};
 
 // Authentication wrapper component
 function AuthWrapper() {
@@ -58,7 +66,7 @@ function ProtectedRoute({ children }) {
 // function IntroWrapper() { ... }
 
 // Dashboard Wrapper (now protected)
-function DashboardWrapper() {
+function DashboardWrapper({ theme, onThemeToggle }) {
   const navigate = useNavigate();
   const location = useLocation();
   const userData = location.state?.userData;
@@ -73,6 +81,12 @@ function DashboardWrapper() {
   if (!finalUserData.examType || !finalUserData.yearsOfStudy) {
     return <Navigate to="/auth" replace />;
   }
+
+  if (!hasCompletedOnboarding(finalUserData.email)) {
+    return <Navigate to="/onboarding" state={{ userData: finalUserData }} replace />;
+  }
+
+  const onboardingProfile = getOnboardingForUser(finalUserData.email);
 
   const handleBackToIntro = () => {
     // Since we removed setup page, this could either:
@@ -113,13 +127,54 @@ function DashboardWrapper() {
     navigate('/mock-exam');
   };
 
+  const handleEditOnboarding = () => {
+    navigate('/onboarding', { state: { userData: finalUserData } });
+  };
+
   return (
     <ExamPrepGhana
       userData={finalUserData}
+      onboardingProfile={onboardingProfile}
       onBackToIntro={handleBackToIntro}
       onLogout={handleLogout}
       onSubjectSelect={handleSubjectSelect}
       onMockExamStart={handleMockExamStart}
+      onEditOnboarding={handleEditOnboarding}
+      theme={theme}
+      onThemeToggle={onThemeToggle}
+    />
+  );
+}
+
+function OnboardingWrapper() {
+  const location = useLocation();
+  const userData = location.state?.userData;
+  const storedUserData = JSON.parse(sessionStorage.getItem('examPrepUserData') || '{}');
+  const finalUserData = userData || storedUserData;
+
+  if (!finalUserData.examType || !finalUserData.yearsOfStudy) {
+    return <Navigate to="/auth" replace />;
+  }
+
+  const existingProfile = getOnboardingForUser(finalUserData.email);
+
+  const handleSaveOnboarding = async (profileData) => {
+    const savedProfile = saveOnboardingForUser(finalUserData.email, profileData);
+    const nextSessionUserData = {
+      ...storedUserData,
+      ...finalUserData,
+      onboardingProfile: savedProfile,
+    };
+
+    sessionStorage.setItem('examPrepUserData', JSON.stringify(nextSessionUserData));
+    return savedProfile;
+  };
+
+  return (
+    <Onboarding
+      userData={finalUserData}
+      initialProfile={existingProfile}
+      onSave={handleSaveOnboarding}
     />
   );
 }
@@ -303,6 +358,143 @@ function MockExamResultsWrapper() {
 }
 
 // Main App Component
+function AppRoutes({ isAuthenticated, theme, onThemeToggle }) {
+  const location = useLocation();
+  const showFloatingThemeToggle = location.pathname !== '/dashboard';
+
+  return (
+    <>
+      {showFloatingThemeToggle && (
+        <button
+          type="button"
+          className="theme-toggle-button"
+          onClick={onThemeToggle}
+          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+        >
+          {theme === 'dark' ? <HiSun /> : <HiMoon />}
+        </button>
+      )}
+
+      <Routes>
+        {/* Authentication page */}
+        <Route
+          path="/auth"
+          element={
+            isAuthenticated ? <Navigate to="/dashboard" replace /> : <AuthWrapper />
+          }
+        />
+
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+
+        {/* Protected routes */}
+        <Route
+          path="/onboarding"
+          element={
+            <ProtectedRoute>
+              <OnboardingWrapper />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <DashboardWrapper theme={theme} onThemeToggle={onThemeToggle} />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/pricing"
+          element={
+            <ProtectedRoute>
+              <Pricing />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/practice/:subjectName/options"
+          element={
+            <ProtectedRoute>
+              <PracticeYearWrapper />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/practice/:subjectName/:mode/:value/:questionType"
+          element={
+            <ProtectedRoute>
+              <PracticeQuestionWrapper />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/mock-exam"
+          element={
+            <ProtectedRoute>
+              <MockExamSubjectsWrapper />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/mock-exam/:subjectName"
+          element={
+            <ProtectedRoute>
+              <MockExamYearWrapper />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/mock-exam/:subjectName/:year"
+          element={
+            <ProtectedRoute>
+              <MockExamQuestionWrapper />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/mock-exam/:subjectName/:year/results"
+          element={
+            <ProtectedRoute>
+              <MockExamResultsWrapper />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Default Route / Landing Page */}
+        <Route
+          path="/"
+          element={
+            isAuthenticated
+              ? <Navigate to="/dashboard" replace />
+              : <Intro />
+          }
+        />
+
+        {/* Catch all - redirect appropriately */}
+        <Route
+          path="*"
+          element={
+            <Navigate
+              to={isAuthenticated ? "/dashboard" : "/"}
+              replace
+            />
+          }
+        />
+      </Routes>
+    </>
+  );
+}
+
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -313,20 +505,44 @@ function App() {
     const authData = sessionStorage.getItem('examPrepAuth');
     setIsAuthenticated(!!authData);
 
-    const savedTheme = localStorage.getItem('lumiTheme');
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    const initialTheme = savedTheme || (mediaQuery.matches ? 'dark' : 'light');
     setTheme(initialTheme);
-    document.documentElement.setAttribute('data-theme', initialTheme);
+    syncThemeToDom(initialTheme);
+
+    const handleSystemThemeChange = (event) => {
+      if (localStorage.getItem(THEME_STORAGE_KEY)) {
+        return;
+      }
+
+      const nextTheme = event.matches ? 'dark' : 'light';
+      setTheme(nextTheme);
+      syncThemeToDom(nextTheme);
+    };
+
+    if (mediaQuery.addEventListener) {
+      mediaQuery.addEventListener('change', handleSystemThemeChange);
+    } else {
+      mediaQuery.addListener(handleSystemThemeChange);
+    }
 
     setIsLoading(false);
+
+    return () => {
+      if (mediaQuery.removeEventListener) {
+        mediaQuery.removeEventListener('change', handleSystemThemeChange);
+      } else {
+        mediaQuery.removeListener(handleSystemThemeChange);
+      }
+    };
   }, []);
 
   const toggleTheme = () => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
     setTheme(nextTheme);
-    localStorage.setItem('lumiTheme', nextTheme);
-    document.documentElement.setAttribute('data-theme', nextTheme);
+    syncThemeToDom(nextTheme);
   };
 
   if (isLoading) {
@@ -335,7 +551,7 @@ function App() {
         <div className="background-overlay"></div>
         <div className="content-wrapper">
           <div className="logo">
-            <div className="logo-icon"><HiAcademicCap /></div>
+            <img src="/logo.png" alt="Lumi Logo" className="auth-logo-image" />
           </div>
           <h1 className="title">Loading...</h1>
         </div>
@@ -346,121 +562,7 @@ function App() {
   return (
     <Router>
       <div className="App">
-        <button
-          type="button"
-          className="theme-toggle-button"
-          onClick={toggleTheme}
-          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-          title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-        >
-          {theme === 'dark' ? <HiSun /> : <HiMoon />}
-        </button>
-        <Routes>
-          {/* Authentication page */}
-          <Route
-            path="/auth"
-            element={
-              isAuthenticated ? <Navigate to="/dashboard" replace /> : <AuthWrapper />
-            }
-          />
-
-          <Route path="/forgot-password" element={<ForgotPassword />} />
-          <Route path="/reset-password" element={<ResetPassword />} />
-
-          {/* Protected routes */}
-          <Route
-            path="/dashboard"
-            element={
-              <ProtectedRoute>
-                <DashboardWrapper />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/pricing"
-            element={
-              <ProtectedRoute>
-                <Pricing />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/practice/:subjectName/options"
-            element={
-              <ProtectedRoute>
-                <PracticeYearWrapper />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/practice/:subjectName/:mode/:value/:questionType"
-            element={
-              <ProtectedRoute>
-                <PracticeQuestionWrapper />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/mock-exam"
-            element={
-              <ProtectedRoute>
-                <MockExamSubjectsWrapper />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/mock-exam/:subjectName"
-            element={
-              <ProtectedRoute>
-                <MockExamYearWrapper />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/mock-exam/:subjectName/:year"
-            element={
-              <ProtectedRoute>
-                <MockExamQuestionWrapper />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/mock-exam/:subjectName/:year/results"
-            element={
-              <ProtectedRoute>
-                <MockExamResultsWrapper />
-              </ProtectedRoute>
-            }
-          />
-
-          {/* Default Route / Landing Page */}
-          <Route
-            path="/"
-            element={
-              isAuthenticated
-                ? <Navigate to="/dashboard" replace />
-                : <Intro />
-            }
-          />
-
-          {/* Catch all - redirect appropriately */}
-          <Route
-            path="*"
-            element={
-              <Navigate
-                to={isAuthenticated ? "/dashboard" : "/"}
-                replace
-              />
-            }
-          />
-        </Routes>
+        <AppRoutes isAuthenticated={isAuthenticated} theme={theme} onThemeToggle={toggleTheme} />
       </div>
     </Router>
   );

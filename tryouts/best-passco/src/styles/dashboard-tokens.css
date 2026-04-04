@@ -1,0 +1,100 @@
+:root {
+  --lumi-dash-bg: #f4f1f8;
+  --lumi-dash-shell: rgba(255, 255, 255, 0.82);
+  --lumi-dash-surface: #ffffff;
+  --lumi-dash-surface-soft: #fcfbfe;
+  --lumi-dash-surface-muted: #f5f0fb;
+  --lumi-dash-border: #e2dceb;
+  --lumi-dash-border-strong: #d2c7e4;
+  --lumi-dash-text: #17233f;
+  --lumi-dash-text-muted: #67708a;
+  --lumi-dash-text-soft: #8b92a7;
+  --lumi-dash-accent: #8263ec;
+  --lumi-dash-accent-strong: #7152df;
+  --lumi-dash-accent-soft: rgba(130, 99, 236, 0.12);
+  --lumi-dash-warm: #e8a857;
+  --lumi-dash-warm-soft: rgba(232, 168, 87, 0.14);
+  --lumi-dash-success: #279b70;
+  --lumi-dash-focus: rgba(130, 99, 236, 0.22);
+  --lumi-dash-overlay: rgba(18, 24, 43, 0.08);
+  --lumi-dash-shadow: 0 18px 48px rgba(23, 34, 61, 0.08);
+  --lumi-dash-shadow-strong: 0 26px 68px rgba(23, 34, 61, 0.12);
+}
+
+:root[data-theme='dark'] {
+  --lumi-dash-bg: #16151c;
+  --lumi-dash-shell: rgba(25, 24, 32, 0.92);
+  --lumi-dash-surface: #1d1c24;
+  --lumi-dash-surface-soft: #23212c;
+  --lumi-dash-surface-muted: #272530;
+  --lumi-dash-border: #363342;
+  --lumi-dash-border-strong: #474456;
+  --lumi-dash-text: #f7f5fb;
+  --lumi-dash-text-muted: #b8b3c8;
+  --lumi-dash-text-soft: #918ba1;
+  --lumi-dash-accent: #9a80f2;
+  --lumi-dash-accent-strong: #886ce9;
+  --lumi-dash-accent-soft: rgba(154, 128, 242, 0.14);
+  --lumi-dash-warm: #ebb66d;
+  --lumi-dash-warm-soft: rgba(239, 182, 106, 0.16);
+  --lumi-dash-success: #77d7a1;
+  --lumi-dash-focus: rgba(154, 128, 242, 0.26);
+  --lumi-dash-overlay: rgba(0, 0, 0, 0.24);
+  --lumi-dash-shadow: 0 18px 44px rgba(0, 0, 0, 0.3);
+  --lumi-dash-shadow-strong: 0 28px 72px rgba(0, 0, 0, 0.36);
+}
+
+.lumi-dash-app {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.lumi-dash-app::before,
+.lumi-dash-app::after {
+  content: '';
+  position: fixed;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(24px);
+}
+
+.lumi-dash-app::before {
+  top: -180px;
+  right: -120px;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, var(--lumi-dash-accent-soft) 0%, transparent 68%);
+}
+
+.lumi-dash-app::after {
+  bottom: -220px;
+  left: -120px;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, var(--lumi-dash-warm-soft) 0%, transparent 70%);
+}
+
+.lumi-dash-shell-content {
+  position: relative;
+  z-index: 1;
+}
+
+.lumi-dash-focus-ring {
+  outline: none;
+}
+
+.lumi-dash-focus-ring:focus-visible {
+  box-shadow: 0 0 0 4px var(--lumi-dash-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumi-dash-app *,
+  .lumi-dash-app *::before,
+  .lumi-dash-app *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+  }
+}

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { HiEye, HiEyeOff } from 'react-icons/hi';
+import AuthShell from './AuthShell';
 import '../styles/Intro.css';
 
 const ResetPassword = () => {
@@ -62,56 +63,49 @@ const ResetPassword = () => {
 
   if (!token) {
     return (
-      <div className="examprep-container">
-        <div className="background-overlay"></div>
-        <div className="content-wrapper">
-          <div className="form-card" style={{ textAlign: 'center' }}>
-            <h2>Invalid Link</h2>
-            <p style={{marginBottom: "20px", marginTop: "10px"}}>This password reset link is invalid or has expired.</p>
+      <AuthShell
+        badge="Reset unavailable"
+        title="Invalid reset link"
+        subtitle="This password reset link is invalid or has expired."
+      >
+        <div className="auth-entry">
             <button className="get-started-btn" onClick={() => navigate('/forgot-password')}>
               Request New Link
             </button>
-          </div>
         </div>
-      </div>
+      </AuthShell>
     );
   }
 
   return (
-    <div className="examprep-container">
-      <div className="background-overlay"></div>
-      <div className="content-wrapper">
-        <div className="logo">
-          <img src="/lumi-logo.png" alt="Lumi Logo" style={{ width: '80px', height: '80px' }} />
-        </div>
-        <h1 className="title">Create New <span className="highlight">Password</span></h1>
-        
-        <div className="form-card">
-          <form onSubmit={handleSubmit}>
+    <AuthShell
+      badge="Create new password"
+      title="Choose a new password"
+      subtitle="Enter a strong new password, then confirm it to finish resetting your account."
+    >
+      <div className="auth-entry">
+          <form onSubmit={handleSubmit} className="auth-form">
             {error && <div className="error-message">{error}</div>}
-            {message && <div style={{ padding: '10px', backgroundColor: 'rgba(40,167,69,0.1)', color: '#28a745', borderRadius: '4px', marginBottom: '15px' }}>{message}<br/>Redirecting to login...</div>}
+            {message && <div className="success-message">{message}<br />Redirecting to login...</div>}
             
             <div className="form-group">
-              <label className="form-label">New Password *</label>
-              <div style={{ position: 'relative' }}>
+              <label className="form-label" htmlFor="new-password">New password</label>
+              <div className="password-input-wrap">
                 <input
-                  type={showPassword ? "text" : "password"}
-                  className="form-input"
-                  placeholder="Enter new password"
+                  id="new-password"
+                  type={showPassword ? 'text' : 'password'}
+                  className="form-input password-input"
+                  placeholder="New password"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   disabled={loading}
                   required
-                  style={{ paddingRight: '45px' }}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  style={{
-                    position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)',
-                    background: 'none', border: 'none', cursor: 'pointer', fontSize: '20px', color: '#666',
-                    padding: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center'
-                  }}
+                  className="password-toggle-btn"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <HiEyeOff /> : <HiEye />}
                 </button>
@@ -119,11 +113,12 @@ const ResetPassword = () => {
             </div>
 
             <div className="form-group">
-              <label className="form-label">Confirm Password *</label>
+              <label className="form-label" htmlFor="confirm-password">Confirm password</label>
               <input
-                type={showPassword ? "text" : "password"}
+                id="confirm-password"
+                type={showPassword ? 'text' : 'password'}
                 className="form-input"
-                placeholder="Confirm new password"
+                placeholder="Confirm password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 disabled={loading}
@@ -131,13 +126,12 @@ const ResetPassword = () => {
               />
             </div>
             
-            <button type="submit" className={`get-started-btn ${loading ? 'loading' : ''}`} disabled={loading || message}>
+            <button type="submit" className={`get-started-btn ${loading ? 'loading' : ''}`} disabled={loading || !!message}>
               {loading ? 'Updating...' : 'Update Password'}
             </button>
           </form>
-        </div>
       </div>
-    </div>
+    </AuthShell>
   );
 };
 

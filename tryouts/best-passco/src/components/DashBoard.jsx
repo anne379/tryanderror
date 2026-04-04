@@ -1,379 +1,458 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { BookOpen, Flame, LogOut, PencilLine, Sparkles, Target, UserCircle2 } from 'lucide-react';
+import DashboardLayout from './dashboard/DashboardLayout';
+import TopNav from './dashboard/TopNav';
+import AskCard from './dashboard/AskCard';
+import FocusCard from './dashboard/FocusCard';
+import HeroTrackCard from './dashboard/HeroTrackCard';
+import OverviewPanel from './dashboard/OverviewPanel';
+import PracticeLibrary from './dashboard/PracticeLibrary';
+import StreakCard from './dashboard/StreakCard';
 import {
-  HiCalculator, HiBookOpen, HiBeaker, HiGlobeAlt, HiBriefcase,
-  HiClock, HiChip, HiLightningBolt, HiOfficeBuilding, HiStar,
-  HiAcademicCap, HiChartBar, HiTrendingUp, HiFire,
-  HiUserCircle, HiLogout, HiRefresh, HiClipboardList, HiArrowRight, HiSparkles
-} from 'react-icons/hi';
-import { GiDna2, GiChemicalDrop } from 'react-icons/gi';
-import '../styles/DashBoard.css';
+  courseCatalog,
+  dashboardGoalLabelMap,
+  dashboardHeroViews,
+  dashboardMetrics,
+  dashboardMockCards,
+  dashboardNavItems,
+  dashboardProgressCards,
+  dashboardRecentActivities,
+  dashboardShortcutItems,
+  defaultDashboardProfile,
+  defaultDashboardUser,
+} from '../data/dashboardData';
 
-export default function ExamPrepGhana({ userData, onBackToIntro, onSubjectSelect, onMockExamStart, onLogout }) {
-  const [activeTab, setActiveTab] = useState('practice');
-  const [quizStats, setQuizStats] = useState(null);
-  const [loadingStats, setLoadingStats] = useState(false);
-  const [errorStats, setErrorStats] = useState(null);
-  const [showProfileMenu, setShowProfileMenu] = useState(false);
+const sectionTransition = {
+  duration: 0.38,
+  ease: [0.22, 1, 0.36, 1],
+};
 
-  const subjects = [
-    { id: 1, name: 'Mathematics', icon: HiCalculator, color: 'mathematics', description: 'Practice past questions and improve your skills' },
-    { id: 2, name: 'English Language', icon: HiBookOpen, color: 'english', description: 'Practice past questions and improve your skills' },
-    { id: 3, name: 'Integrated Science', icon: HiBeaker, color: 'science', description: 'Practice past questions and improve your skills' },
-    { id: 4, name: 'Social Studies', icon: HiGlobeAlt, color: 'social', description: 'Practice past questions and improve your skills' },
-    { id: 5, name: 'Business Management', icon: HiBriefcase, color: 'business', description: 'Practice past questions and improve your skills' },
-    { id: 6, name: 'History', icon: HiClock, color: 'history', description: 'Practice past questions and improve your skills' },
-    { id: 7, name: 'Biology', icon: GiDna2, color: 'biology', description: 'Practice past questions and improve your skills' },
-    { id: 8, name: 'Physics', icon: HiLightningBolt, color: 'physics', description: 'Practice past questions and improve your skills' },
-    { id: 9, name: 'Chemistry', icon: GiChemicalDrop, color: 'chemistry', description: 'Practice past questions and improve your skills' },
-    { id: 10, name: 'Government', icon: HiOfficeBuilding, color: 'government', description: 'Practice past questions and improve your skills' },
-    { id: 11, name: 'CRS', icon: HiStar, color: 'government', description: 'Practice past questions and improve your skills' },
-    { id: 12, name: 'Elective Mathematics', icon: HiCalculator, color: 'mathematics', description: 'Practice past questions and improve your skills' },
-
-  ];
-
-
-  useEffect(() => {
-    fetchQuizStats();
-  }, []);
-
-  useEffect(() => {
-    if (activeTab === 'progress' && !quizStats) {
-      fetchQuizStats();
-    }
-  }, [activeTab]);
-
-  const fetchQuizStats = async () => {
-    try {
-      setLoadingStats(true);
-      const authData = JSON.parse(sessionStorage.getItem('examPrepAuth') || '{}');
-      const token = authData.token;
-
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001'}/api/quiz-results/stats/me`, {
-        method: 'GET',
-        credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token && { 'Authorization': `Bearer ${token}` })
-        }
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        setQuizStats(data.data);
-        setErrorStats(null);
-      } else {
-        const errorData = await response.json().catch(() => ({ error: 'Failed to fetch statistics' }));
-        console.error('Failed to fetch quiz statistics:', errorData);
-        setErrorStats(errorData.error || 'Failed to fetch statistics');
-        // Set default stats if fetch fails
-        setQuizStats({
-          overview: {
-            total_quizzes: 0,
-            total_questions_answered: 0,
-            average_score: 0,
-            study_streak: 0
-          },
-          by_subject: {},
-          recent_activity: []
-        });
-      }
-    } catch (error) {
-      console.error('Error fetching quiz stats:', error);
-      setErrorStats('Network error. Failed to fetch statistics.');
-      setQuizStats({
-        overview: {
-          total_quizzes: 0,
-          total_questions_answered: 0,
-          average_score: 0,
-          study_streak: 0
-        },
-        by_subject: {},
-        recent_activity: []
-      });
-    } finally {
-      setLoadingStats(false);
-    }
-  };
-
-  const handleSubjectClick = (subject) => {
-    console.log('Subject clicked:', subject.name);
-    if (onSubjectSelect) {
-      onSubjectSelect(subject);
-    }
-  };
-
-  const handleFullMockClick = () => {
-    if (onMockExamStart) {
-      onMockExamStart();
-    }
-  };
-
-  const getScoreColor = (score) => {
-    if (score >= 80) return '#10b981';
-    if (score >= 60) return '#f59e0b';
-    return '#ef4444';
-  };
-
+function ProgressSection({ progressCards, recentActivities }) {
   return (
-    <div className="exam-container">
-      {/* Header */}
-      <header className="exam-header">
-        <div className="header-content">
-          <h1 className="logo">
-            <img src="/lumi-logo.png" alt="Lumi" className="logo-mark" />
-            Lumi
-          </h1>
-          <div className="profile-container">
-            <button
-              className="upgrade-btn"
-              onClick={() => { window.location.href = '/pricing'; }}
-            >
-              <HiSparkles className="upgrade-icon" />
-              <span>
-                {['lumi pro', 'lumi for schools', 'pro'].includes(userData?.subscription?.toLowerCase() || '') ? 'View Plans' : 'Upgrade to Pro'}
-              </span>
-            </button>
-            <button
-              className="user-icon-button"
-              onClick={() => setShowProfileMenu(!showProfileMenu)}
-              aria-label="User profile menu"
-            >
-              <HiUserCircle size={24} />
-            </button>
-            {showProfileMenu && (
-              <>
-                <div
-                  className="profile-menu-backdrop"
-                  onClick={() => setShowProfileMenu(false)}
-                />
-                <div className="profile-menu">
-                  <div className="profile-menu-header">
-                    <div className="profile-menu-icon"><HiUserCircle size={32} /></div>
-                    <div className="profile-menu-info">
-                      <p className="profile-menu-email">{userData?.first_name} {userData?.last_name}</p>
-                      <p className="profile-menu-level">{userData?.yearsOfStudy || 'SHS'}</p>
-                    </div>
-                  </div>
-                  <div className="profile-menu-divider" />
-                  <button
-                    className="profile-menu-item logout"
-                    onClick={() => {
-                      setShowProfileMenu(false);
-                      if (onLogout) onLogout();
-                    }}
-                  >
-                    <span className="profile-menu-item-icon"><HiLogout size={18} /></span>
-                    <span>Logout</span>
-                  </button>
-                </div>
-              </>
-            )}
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <div className="main-container">
-        {/* Welcome Section */}
-        <div className="welcome-section">
-          <div className="welcome-row">
-            <div>
-              <h2 className="welcome-title">
-                Welcome back, {userData?.first_name || 'Student'}!
-              </h2>
-              <p className="welcome-subtitle">
-                Keep your streak alive and sharpen your exam confidence.
-              </p>
-            </div>
-            <div className="welcome-badge">
-              {userData?.subscription || 'Lumi Basic'}
-            </div>
-          </div>
-        </div>
-
-        {/* Navigation Tabs */}
-        <div className="nav-tabs">
-          <button className={`nav-tab ${activeTab === 'practice' ? 'active' : 'inactive'}`} onClick={() => setActiveTab('practice')}>
-            <HiAcademicCap className="tab-icon" /> Practice Past Questions
-          </button>
-          <button className={`nav-tab ${activeTab === 'mock' ? 'active' : 'inactive'} mock-tab`} onClick={() => setActiveTab('mock')}>
-            <HiLightningBolt className="tab-icon" /> Mock Exam
-            <span className="coming-soon-badge">Coming Soon</span>
-          </button>
-          <button className={`nav-tab ${activeTab === 'progress' ? 'active' : 'inactive'}`} onClick={() => setActiveTab('progress')}>
-            <HiChartBar className="tab-icon" /> Progress Tracker
-          </button>
-        </div>
-
-        {/* Content Area */}
-        <div className="content-area">
-          {activeTab === 'practice' && (
-            <>
-              <h3 className="section-title">Practice Past Questions</h3>
-              <div className="subjects-grid">
-                {subjects.map((subject) => (
-                  <div
-                    key={subject.id}
-                    className="subject-card"
-                    onClick={() => handleSubjectClick(subject)}
-                  >
-                    <div className={`subject-icon ${subject.color}`}><subject.icon /></div>
-                    <h4 className="subject-title">{subject.name}</h4>
-                    <p className="subject-description">{subject.description}</p>
-                    {quizStats?.by_subject[subject.name]?.mcq && (
-                      <div className="subject-stats">
-                        <small>
-                          Best: {quizStats.by_subject[subject.name].mcq.best_score}%
-                          ({quizStats.by_subject[subject.name].mcq.total_attempts} attempts)
-                        </small>
-                      </div>
-                    )}
-                    <div className="subject-arrow"><HiArrowRight /></div>
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
-
-          {activeTab === 'mock' && (
-            <div className="coming-soon-container">
-              <div className="coming-soon-icon-wrap">
-                <HiLightningBolt size={56} />
-              </div>
-              <h3 className="coming-soon-title">Mock Exams Coming Soon</h3>
-              <p className="coming-soon-description">
-                We're working hard to bring you full timed mock exam simulations. Stay tuned — this feature will be available soon!
-              </p>
-              <div className="coming-soon-features">
-                <div className="cs-feature-item">
-                  <HiClipboardList size={20} />
-                  <span>Full timed exam simulation</span>
-                </div>
-                <div className="cs-feature-item">
-                  <HiChartBar size={20} />
-                  <span>Instant score & detailed review</span>
-                </div>
-                <div className="cs-feature-item">
-                  <HiAcademicCap size={20} />
-                  <span>Subject-by-subject breakdown</span>
-                </div>
-              </div>
-              <button
-                className="cs-practice-cta"
-                onClick={() => setActiveTab('practice')}
-              >
-                Practice Past Questions Instead <HiArrowRight style={{ verticalAlign: 'middle', marginLeft: 6 }} />
-              </button>
-            </div>
-          )}
-
-          {activeTab === 'progress' && (
-            <>
-              <h3 className="section-title">Your Progress</h3>
-
-              {loadingStats ? (
-                <div className="loading-stats">
-                  <div className="loading-spinner"><HiRefresh className="spin" /></div>
-                  <p>Loading your statistics...</p>
-                </div>
-              ) : errorStats ? (
-                <div className="error-stats-container">
-                  <div className="error-stats-message">
-                    <HiRefresh className="error-icon" />
-                    <p>{errorStats}</p>
-                    <button onClick={fetchQuizStats} className="retry-button">
-                      Retry Loading Stats
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <>
-                  {/* Overall Statistics */}
-                  <div className="progress-stats">
-                    <div className="stat-card">
-                      <div className="stat-icon"><HiTrendingUp size={32} /></div>
-                      <h4 className="stat-title">Questions Solved</h4>
-                      <div className="stat-value green">
-                        {quizStats?.overview.total_questions_answered || 0}
-                      </div>
-                      <p className="stat-subtitle">
-                        from {quizStats?.overview.total_quizzes || 0} quiz{quizStats?.overview.total_quizzes !== 1 ? 'es' : ''}
-                      </p>
-                    </div>
-
-                    <div className="stat-card">
-                      <div className="stat-icon"><HiChartBar size={32} /></div>
-                      <h4 className="stat-title">Average Score</h4>
-                      <div
-                        className="stat-value"
-                        style={{ color: getScoreColor(quizStats?.overview.average_score || 0) }}
-                      >
-                        {quizStats?.overview.average_score || 0}%
-                      </div>
-                      <p className="stat-subtitle">
-                        Best: {quizStats?.overview.best_score || 0}%
-                      </p>
-                    </div>
-
-                    <div className="stat-card">
-                      <div className="stat-icon"><HiFire size={32} /></div>
-                      <h4 className="stat-title">Study Streak</h4>
-                      <div className="stat-value orange">
-                        {quizStats?.overview.study_streak || 0}
-                      </div>
-                      <p className="stat-subtitle">
-                        day{quizStats?.overview.study_streak !== 1 ? 's' : ''} in a row
-                      </p>
-                    </div>
-                  </div>
-
-
-
-                  {/* Recent Activity */}
-                  {quizStats?.recent_activity?.length > 0 && (
-                    <div className="recent-activity">
-                      <h4 className="activity-title">Recent Quiz Activity</h4>
-                      <div className="activity-list">
-                        {quizStats.recent_activity.slice(0, 5).map((activity, index) => (
-                          <div key={index} className="activity-item">
-                            <div className="activity-info">
-                              <span className="activity-subject">{activity.subject}</span>
-                              <span className="activity-date">
-                                {new Date(activity.completed_at).toLocaleDateString()}
-                              </span>
-                            </div>
-                            <div
-                              className="activity-score"
-                              style={{ color: getScoreColor(activity.score_percentage) }}
-                            >
-                              {activity.score_percentage}%
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* No data message */}
-                  {quizStats?.overview.total_quizzes === 0 && (
-                    <div className="no-data-message">
-                      <div className="no-data-icon"><HiAcademicCap size={64} /></div>
-                      <h4>No Quiz Data Yet</h4>
-                      <p>Complete your first practice quiz or mock exam to see your progress here!</p>
-                      <button
-                        className="start-quiz-button"
-                        onClick={() => setActiveTab('practice')}
-                      >
-                        Start Practicing <HiArrowRight className="button-icon" />
-                      </button>
-                    </div>
-                  )}
-                </>
-              )}
-            </>
-          )}
+    <motion.section
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={sectionTransition}
+      className="rounded-[36px] border border-[var(--lumi-dash-border)] bg-[var(--lumi-dash-surface)] p-6 shadow-[var(--lumi-dash-shadow)] transition-colors duration-300 md:p-7"
+    >
+      <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--lumi-dash-text-soft)]">
+            Progress View
+          </p>
+          <h2 className="text-[30px] font-semibold leading-[1.02] tracking-[-0.04em] text-[var(--lumi-dash-text)]">
+            Your learning momentum
+          </h2>
+          <p className="mt-2 max-w-[54ch] text-sm leading-7 text-[var(--lumi-dash-text-muted)]">
+            A cleaner snapshot of consistency, accuracy, and recent performance across your selected
+            courses.
+          </p>
         </div>
       </div>
-    </div>
+
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {progressCards.map((card, index) => {
+          const Icon = card.icon;
+
+          return (
+            <motion.article
+              key={card.id}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.28,
+                delay: 0.08 + index * 0.04,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="rounded-[30px] border border-[var(--lumi-dash-border)] bg-[var(--lumi-dash-surface-soft)] p-5 shadow-[var(--lumi-dash-shadow)] transition-colors duration-300"
+            >
+              <div className={`mb-5 inline-flex h-14 w-14 items-center justify-center rounded-[20px] bg-gradient-to-br text-white shadow-[var(--lumi-dash-shadow)] ${card.tileClass}`}>
+                <Icon className="h-6 w-6" />
+              </div>
+
+              <div className="mb-2 flex items-start justify-between gap-4">
+                <h3 className="text-lg font-semibold tracking-[-0.03em] text-[var(--lumi-dash-text)]">
+                  {card.title}
+                </h3>
+                <span className="rounded-full bg-[var(--lumi-dash-accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--lumi-dash-accent)]">
+                  {card.value}
+                </span>
+              </div>
+
+              <p className="text-sm leading-7 text-[var(--lumi-dash-text-muted)]">{card.description}</p>
+            </motion.article>
+          );
+        })}
+      </div>
+
+      <div className="mt-6 rounded-[30px] border border-[var(--lumi-dash-border)] bg-[var(--lumi-dash-surface-soft)] p-5 transition-colors duration-300 md:p-6">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--lumi-dash-text-soft)]">
+              Recent activity
+            </p>
+            <h3 className="mt-1 text-xl font-semibold tracking-[-0.03em] text-[var(--lumi-dash-text)]">
+              Latest practice signals
+            </h3>
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          {recentActivities.map((activity) => (
+            <div
+              key={activity.id}
+              className="flex items-center justify-between gap-4 rounded-[24px] border border-[var(--lumi-dash-border)] bg-[var(--lumi-dash-surface)] px-4 py-3 transition-colors duration-300"
+            >
+              <div>
+                <p className="font-medium text-[var(--lumi-dash-text)]">{activity.title}</p>
+                <p className="text-sm text-[var(--lumi-dash-text-muted)]">{activity.date}</p>
+              </div>
+              <span className="rounded-full bg-[var(--lumi-dash-accent-soft)] px-3 py-1 text-sm font-semibold text-[var(--lumi-dash-accent)]">
+                {activity.score}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </motion.section>
+  );
+}
+
+export default function ExamPrepGhana({
+  userData,
+  onboardingProfile,
+  onSubjectSelect,
+  onMockExamStart,
+  onLogout,
+  onEditOnboarding,
+  theme,
+  onThemeToggle,
+}) {
+  const [activeItem, setActiveItem] = useState('home');
+  const [showProfileMenu, setShowProfileMenu] = useState(false);
+
+  const displayUser = {
+    firstName: userData?.first_name || defaultDashboardUser.firstName,
+    lastName: userData?.last_name || defaultDashboardUser.lastName,
+    level: userData?.yearsOfStudy || defaultDashboardUser.level,
+    subscription: userData?.subscription || defaultDashboardUser.subscription,
+  };
+
+  const profile = onboardingProfile || defaultDashboardProfile;
+  const goalLabels = (profile.goals || [])
+    .map((goalId) => dashboardGoalLabelMap[goalId])
+    .filter(Boolean);
+
+  const selectedCourses = courseCatalog.filter((course) =>
+    (profile.courses || []).includes(course.name)
+  );
+
+  const practiceCourses = selectedCourses.length
+    ? selectedCourses
+    : courseCatalog.filter((course) => defaultDashboardProfile.courses.includes(course.name));
+
+  const streakMessage =
+    dashboardMetrics.streakCount > 0
+      ? 'Keep your rhythm alive with one short focused revision session today.'
+      : 'Start a fresh streak today with a quick high-value practice block.';
+
+  const heroTrack = useMemo(() => {
+    const baseTrack = dashboardHeroViews[activeItem];
+
+    if (activeItem !== 'home') {
+      return baseTrack;
+    }
+
+    return {
+      ...baseTrack,
+      level: displayUser.level,
+      description: goalLabels[0]
+        ? `Stay focused on ${goalLabels[0].toLowerCase()} with a calm study flow built around your selected courses.`
+        : baseTrack.description,
+      metadata: [
+        `${practiceCourses.length} selected courses`,
+        ...(goalLabels.length ? goalLabels.slice(0, 2) : []),
+        'Focused daily practice',
+      ].slice(0, 3),
+    };
+  }, [activeItem, displayUser.level, goalLabels, practiceCourses.length]);
+
+  const shortcuts = useMemo(
+    () =>
+      dashboardShortcutItems.map((item) => ({
+        ...item,
+        isActive:
+          (activeItem === 'home' && item.id === 'daily-practice') ||
+          (activeItem === 'mock' && item.id === 'mock-hub') ||
+          (activeItem === 'progress' && item.id === 'focus-goals'),
+      })),
+    [activeItem]
+  );
+
+  const overviewSummaryItems = useMemo(() => {
+    const coursePreview = practiceCourses
+      .slice(0, 2)
+      .map((course) => course.shortLabel || course.name)
+      .join(' / ');
+
+    const modeSummary = {
+      home: {
+        value: 'Practice',
+        detail: 'Best for regular revision and fast warm-up sessions.',
+      },
+      mock: {
+        value: 'Mock Exams',
+        detail: 'Best for simulating exam pressure and pacing.',
+      },
+      progress: {
+        value: 'Progress',
+        detail: 'Best for reviewing signals and choosing the next focus.',
+      },
+    };
+
+    return [
+      {
+        id: 'primary-goal',
+        label: 'Primary Goal',
+        value: goalLabels[0] || 'Steady revision',
+        detail:
+          goalLabels.length > 1
+            ? `${goalLabels.length} goals selected for this term.`
+            : 'A single clear target makes study easier to sustain.',
+        icon: Target,
+        tone: 'accent',
+      },
+      {
+        id: 'active-courses',
+        label: 'Active Courses',
+        value: `${practiceCourses.length} subjects`,
+        detail: practiceCourses.length
+          ? coursePreview + (practiceCourses.length > 2 ? ` +${practiceCourses.length - 2} more` : '')
+          : 'Choose courses during onboarding to personalize this view.',
+        icon: BookOpen,
+        tone: 'success',
+      },
+      {
+        id: 'study-streak',
+        label: 'Current Streak',
+        value: `${dashboardMetrics.streakCount} days`,
+        detail:
+          dashboardMetrics.streakCount > 0
+            ? 'Protect it with one focused session today.'
+            : 'Start a new streak with one short practice block.',
+        icon: Flame,
+        tone: 'warm',
+      },
+      {
+        id: 'current-mode',
+        label: 'Current Mode',
+        value: modeSummary[activeItem].value,
+        detail: modeSummary[activeItem].detail,
+        icon: Sparkles,
+        tone: 'neutral',
+      },
+    ];
+  }, [activeItem, goalLabels, practiceCourses]);
+
+  const handleShortcutSelect = (item) => {
+    if (item.id === 'daily-practice') {
+      setActiveItem('home');
+      return;
+    }
+
+    if (item.id === 'mock-hub') {
+      setActiveItem('mock');
+      return;
+    }
+
+    if (item.id === 'focus-goals') {
+      setActiveItem('progress');
+      return;
+    }
+
+    if (item.id === 'premium-tools') {
+      window.location.href = '/pricing';
+      return;
+    }
+
+    if (item.id === 'revision-notes') {
+      onEditOnboarding?.();
+    }
+  };
+
+  const renderLowerSection = () => {
+    if (activeItem === 'mock') {
+      return (
+        <PracticeLibrary
+          eyebrow="Mock Exams"
+          title="Timed practice and exam readiness"
+          subtitle="Use guided simulations and structured review cards to build comfort before full mock sessions."
+          buttonLabel="Start mock exam"
+          onButtonClick={onMockExamStart}
+          items={dashboardMockCards.map((card) => ({
+            ...card,
+            name: card.title,
+            footerLabel: 'Open mock flow',
+          }))}
+          onItemClick={() => onMockExamStart?.()}
+        />
+      );
+    }
+
+    if (activeItem === 'progress') {
+      return (
+        <ProgressSection
+          progressCards={dashboardProgressCards}
+          recentActivities={dashboardRecentActivities}
+        />
+      );
+    }
+
+    return (
+      <PracticeLibrary
+        eyebrow="Practice Library"
+        title="Your selected courses"
+        subtitle="A focused set of subjects based on your onboarding choices, ready for quick daily revision."
+        buttonLabel="Try mock hub"
+        onButtonClick={() => setActiveItem('mock')}
+        items={practiceCourses}
+        onItemClick={onSubjectSelect}
+      />
+    );
+  };
+
+  const profileMenu = (
+    <AnimatePresence>
+      {showProfileMenu ? (
+        <>
+          <motion.button
+            type="button"
+            aria-label="Close profile menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-40"
+            style={{ backgroundColor: 'var(--lumi-dash-overlay)' }}
+            onClick={() => setShowProfileMenu(false)}
+          />
+
+          <motion.div
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed right-6 top-[106px] z-50 w-[280px] rounded-[28px] border border-[var(--lumi-dash-border)] bg-[var(--lumi-dash-surface)] p-4 shadow-[var(--lumi-dash-shadow-strong)] transition-colors duration-300"
+          >
+            <div className="flex items-start gap-3">
+              <span className="flex h-12 w-12 items-center justify-center rounded-[18px] bg-[var(--lumi-dash-accent-soft)] text-[var(--lumi-dash-accent)]">
+                <UserCircle2 className="h-6 w-6" />
+              </span>
+
+              <div className="min-w-0">
+                <p className="truncate text-base font-semibold text-[var(--lumi-dash-text)]">
+                  {displayUser.firstName} {displayUser.lastName}
+                </p>
+                <p className="mt-1 text-sm text-[var(--lumi-dash-text-muted)]">{displayUser.level}</p>
+                <p className="mt-1 text-sm text-[var(--lumi-dash-text-soft)]">{displayUser.subscription}</p>
+              </div>
+            </div>
+
+            <div className="my-4 h-px bg-[var(--lumi-dash-border)]" />
+
+            <div className="space-y-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowProfileMenu(false);
+                  onEditOnboarding?.();
+                }}
+                className="lumi-dash-focus-ring inline-flex w-full items-center gap-3 rounded-[18px] px-3 py-3 text-left text-sm font-medium text-[var(--lumi-dash-text)] transition-colors duration-200 hover:bg-[var(--lumi-dash-surface-soft)]"
+              >
+                <PencilLine className="h-4 w-4 text-[var(--lumi-dash-accent)]" />
+                <span>Edit onboarding</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setShowProfileMenu(false);
+                  onLogout?.();
+                }}
+                className="lumi-dash-focus-ring inline-flex w-full items-center gap-3 rounded-[18px] px-3 py-3 text-left text-sm font-medium text-[#d14f5c] transition-colors duration-200 hover:bg-[rgba(209,79,92,0.08)]"
+              >
+                <LogOut className="h-4 w-4" />
+                <span>Logout</span>
+              </button>
+            </div>
+          </motion.div>
+        </>
+      ) : null}
+    </AnimatePresence>
+  );
+
+  return (
+    <DashboardLayout
+      topNav={
+        <TopNav
+          navItems={dashboardNavItems}
+          activeItem={activeItem}
+          onItemChange={setActiveItem}
+          onPremiumClick={() => {
+            window.location.href = '/pricing';
+          }}
+          streakCount={dashboardMetrics.streakCount}
+          progressPercent={dashboardMetrics.progressPercent}
+          theme={theme}
+          onThemeToggle={onThemeToggle}
+          onProfileClick={() => setShowProfileMenu((current) => !current)}
+        />
+      }
+      sideRail={
+        <>
+          <FocusCard
+            userName={displayUser.firstName}
+            goals={goalLabels}
+            courses={practiceCourses.map((course) => course.name)}
+            onEdit={onEditOnboarding}
+          />
+          <AskCard onAsk={() => setActiveItem('home')} />
+          <StreakCard
+            streakCount={dashboardMetrics.streakCount}
+            streakDays={dashboardMetrics.streakDays}
+            message={streakMessage}
+          />
+        </>
+      }
+      hero={
+        <HeroTrackCard
+          track={heroTrack}
+          onPrimaryAction={() => {
+            if (activeItem === 'mock') {
+              onMockExamStart?.();
+              return;
+            }
+
+            if (activeItem === 'progress') {
+              setActiveItem('progress');
+              return;
+            }
+
+            if (practiceCourses[0]) {
+              onSubjectSelect?.(practiceCourses[0]);
+            }
+          }}
+        />
+      }
+      overviewSection={
+        <OverviewPanel
+          shortcuts={shortcuts}
+          onShortcutSelect={handleShortcutSelect}
+          summaryItems={overviewSummaryItems}
+        />
+      }
+      lowerSection={renderLowerSection()}
+      profileMenu={profileMenu}
+    />
   );
 }

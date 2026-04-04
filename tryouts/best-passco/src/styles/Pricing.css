@@ -338,3 +338,79 @@
   border-bottom: none;
   padding-bottom: 0;
 }
+
+:root[data-theme='light'] .pricing-container {
+  background:
+    radial-gradient(circle at top left, rgba(99, 102, 241, 0.12) 0%, rgba(99, 102, 241, 0) 40%),
+    radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.1) 0%, rgba(34, 197, 94, 0) 36%),
+    #f8fafc;
+  color: #0f172a;
+}
+
+:root[data-theme='light'] .pricing-bg-blob-1 {
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, rgba(0, 0, 0, 0) 70%);
+}
+
+:root[data-theme='light'] .pricing-bg-blob-2 {
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+}
+
+:root[data-theme='light'] .pricing-header p,
+:root[data-theme='light'] .currency,
+:root[data-theme='light'] .billing-period,
+:root[data-theme='light'] .tier-description,
+:root[data-theme='light'] .pricing-back-btn,
+:root[data-theme='light'] .muted-feature {
+  color: #64748b;
+}
+
+:root[data-theme='light'] .pricing-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(203, 213, 225, 0.92);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme='light'] .pricing-card:hover {
+  box-shadow: 0 24px 50px rgba(15, 23, 42, 0.14);
+  border-color: rgba(148, 163, 184, 0.9);
+}
+
+:root[data-theme='light'] .pricing-card.popular {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.98) 100%);
+  border-color: rgba(139, 92, 246, 0.36);
+  box-shadow: 0 18px 48px rgba(139, 92, 246, 0.16);
+}
+
+:root[data-theme='light'] .tier-name,
+:root[data-theme='light'] .tier-price,
+:root[data-theme='light'] .feature-item,
+:root[data-theme='light'] .feature-strong {
+  color: #0f172a;
+}
+
+:root[data-theme='light'] .pricing-divider {
+  background: rgba(203, 213, 225, 0.9);
+}
+
+:root[data-theme='light'] .feature-item {
+  border-bottom-color: rgba(203, 213, 225, 0.9);
+}
+
+:root[data-theme='light'] .tier-icon {
+  background: rgba(248, 250, 252, 0.92);
+  border-color: rgba(203, 213, 225, 0.92);
+}
+
+:root[data-theme='light'] .cta-basic {
+  background: #eef2ff;
+  color: #1e3a8a;
+  border: 1px solid rgba(165, 180, 252, 0.3);
+}
+
+:root[data-theme='light'] .cta-basic:hover {
+  background: #e0e7ff;
+}
+
+:root[data-theme='light'] .pricing-back-btn:hover {
+  color: #0f172a;
+}

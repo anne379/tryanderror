@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { HiAcademicCap } from 'react-icons/hi';
+import AuthShell from './AuthShell';
 import '../styles/Intro.css';
 
 const ForgotPassword = () => {
@@ -38,51 +38,46 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div className="examprep-container">
-      <div className="background-overlay"></div>
-      <div className="content-wrapper">
-        <div className="logo">
-          <img src="/lumi-logo.png" alt="Lumi Logo" style={{ width: '80px', height: '80px' }} />
-        </div>
-        <h1 className="title">Reset <span className="highlight">Password</span></h1>
-        <p className="subtitle" style={{ fontSize: '16px', fontWeight: '500', color: '#e0e0e0', marginTop: '12px' }}>
-          Enter your email to receive a password reset link
-        </p>
-        
-        <div className="form-card">
-          <form onSubmit={handleSubmit}>
-            {error && <div className="error-message">{error}</div>}
-            {message && <div style={{ padding: '10px', backgroundColor: 'rgba(40,167,69,0.1)', color: '#28a745', borderRadius: '4px', marginBottom: '15px' }}>{message}</div>}
-            
-            <div className="form-group">
-              <label className="form-label">Email Address *</label>
-              <input
-                type="email"
-                className="form-input"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                disabled={loading}
-                required
-              />
-            </div>
-            
-            <button type="submit" className={`get-started-btn ${loading ? 'loading' : ''}`} disabled={loading}>
-              {loading ? 'Sending...' : 'Send Reset Link'}
-            </button>
-          </form>
-          
-          <div className="auth-toggle" style={{ marginTop: '20px' }}>
-            <p>
-              Remember your password?{' '}
-              <button type="button" className="toggle-btn" onClick={() => navigate('/auth')}>
-                Sign in
-              </button>
-            </p>
+    <AuthShell
+      badge="Password help"
+      title="Reset your password"
+      subtitle="Enter your email address and we'll send you a secure link to continue."
+      screenClassName="auth-screen-forgot"
+    >
+      <div className="auth-entry">
+        <form onSubmit={handleSubmit} className="auth-form">
+          {error && <div className="error-message">{error}</div>}
+          {message && <div className="success-message">{message}</div>}
+
+          <div className="form-group">
+            <label className="form-label" htmlFor="forgot-email">Email address</label>
+            <input
+              id="forgot-email"
+              type="email"
+              className="form-input"
+              placeholder="Email address"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              disabled={loading}
+              required
+            />
           </div>
+
+          <button type="submit" className={`get-started-btn ${loading ? 'loading' : ''}`} disabled={loading}>
+            {loading ? 'Sending...' : 'Send Reset Link'}
+          </button>
+        </form>
+
+        <div className="auth-toggle">
+          <p>
+            Remember your password?{' '}
+            <button type="button" className="toggle-btn" onClick={() => navigate('/auth')}>
+              Sign in
+            </button>
+          </p>
         </div>
       </div>
-    </div>
+    </AuthShell>
   );
 };
 

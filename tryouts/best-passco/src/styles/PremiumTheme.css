@@ -33,7 +33,7 @@ body {
 }
 
 /* Intro/Auth */
-.examprep-container {
+.examprep-container:not(.auth-screen) {
   background: radial-gradient(900px 500px at 15% 20%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 55%),
     linear-gradient(145deg, #3c40c6 0%, #5b44df 55%, #8456eb 100%) !important;
 }
@@ -48,20 +48,19 @@ body {
   letter-spacing: -0.03em !important;
 }
 
-.form-input,
-.form-select {
+.form-card .form-input,
+.form-card .form-select {
   border-color: var(--line) !important;
   border-radius: var(--radius-md) !important;
   background: var(--surface) !important;
 }
 
-.form-input:focus,
-.form-select:focus {
+.form-card .form-input:focus,
+.form-card .form-select:focus {
   border-color: var(--primary) !important;
   box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12) !important;
 }
 
-.get-started-btn,
 .hero-cta-btn,
 .cta-pro,
 .mock-button.primary,
@@ -74,7 +73,6 @@ body {
   box-shadow: 0 10px 24px rgba(79, 70, 229, 0.28) !important;
 }
 
-.get-started-btn:hover,
 .hero-cta-btn:hover,
 .cta-pro:hover,
 .mock-button.primary:hover,
@@ -608,117 +606,6 @@ textarea:focus-visible,
   }
 }
 
-/* Automatic dark mode with system preference */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0b1220;
-    --surface: #0f1728;
-    --surface-2: #111c31;
-    --text: #e5ecf9;
-    --muted: #98a4ba;
-    --line: #22304b;
-    --primary: #60a5fa;
-    --primary-2: #1d4ed8;
-  }
-
-  body {
-    background: radial-gradient(1200px 400px at 80% -10%, rgba(92, 92, 255, 0.18) 0%, rgba(92, 92, 255, 0) 60%), var(--bg);
-    color: var(--text);
-  }
-
-  .exam-header,
-  .header,
-  .results-header,
-  .review-header,
-  .question-header {
-    background: linear-gradient(140deg, #0f1728 0%, #13213a 100%) !important;
-    border-bottom-color: var(--line) !important;
-  }
-
-  .logo,
-  .app-title,
-  .question-exam-title,
-  .review-title,
-  .results-title-section h1 {
-    color: var(--text) !important;
-  }
-
-  .welcome-section,
-  .content-area,
-  .subject-card,
-  .mock-option,
-  .stat-card,
-  .performance-card,
-  .activity-list,
-  .practice-card,
-  .year-selection-card,
-  .question-card,
-  .instruction-card,
-  .summary-card,
-  .score-card,
-  .question-review-card,
-  .theory-question-card,
-  .marking-scheme-card,
-  .quick-nav-grid,
-  .theory-quick-nav,
-  .detailed-results,
-  .pricing-card {
-    background: var(--surface) !important;
-    border-color: var(--line) !important;
-    color: var(--text) !important;
-  }
-
-  .question-text-box,
-  .question-review-text,
-  .theory-question-text,
-  .question-text,
-  .user-answer,
-  .explanation-section,
-  .theory-answer-content,
-  .user-answer-box,
-  .marking-scheme-text,
-  .theory-note,
-  .subject-stats,
-  .quiz-instructions-container,
-  .dropdown,
-  .year-selection-select,
-  .question-selector {
-    background: var(--surface-2) !important;
-    border-color: var(--line) !important;
-    color: var(--text) !important;
-  }
-
-  .option,
-  .option-review,
-  .mcq-option-label,
-  .nav-tab,
-  .back-button,
-  .nav-button:not(.primary),
-  .action-button.secondary {
-    background: #121f36 !important;
-    border-color: #2a3a58 !important;
-    color: var(--text) !important;
-  }
-
-  .option:hover,
-  .option.selected,
-  .mcq-option-label:hover,
-  .mcq-option-label.selected {
-    background: #172746 !important;
-    border-color: #40548a !important;
-  }
-
-  .subtitle,
-  .practice-description,
-  .subject-description,
-  .results-subtitle,
-  .question-preview,
-  .stat-subtitle,
-  .tier-description {
-    color: var(--muted) !important;
-  }
-}
-
 /* Manual dark-mode override (persisted toggle) */
 :root[data-theme='dark'] {
   --bg: #0b1220;
@@ -824,133 +711,133 @@ textarea:focus-visible,
 }
 
 /* ---------------------------------------------------------------------- */
-/* Force bright light theme globally (except pricing/plans screens)       */
+/* Manual light-mode override so toggles beat component-local CSS         */
 /* ---------------------------------------------------------------------- */
 
-.landing-container,
-.examprep-container,
-.exam-container,
-.practice-container,
-.mock-exam-subjects-container,
-.mock-exam-year-container,
-.mock-exam-question-container,
-.question-practice-container,
-.results-container,
-.review-container,
-.results-screen,
-.theory-results-container {
+:root[data-theme='light'] .landing-container,
+:root[data-theme='light'] .examprep-container,
+:root[data-theme='light'] .exam-container,
+:root[data-theme='light'] .practice-container,
+:root[data-theme='light'] .mock-exam-subjects-container,
+:root[data-theme='light'] .mock-exam-year-container,
+:root[data-theme='light'] .mock-exam-question-container,
+:root[data-theme='light'] .question-practice-container,
+:root[data-theme='light'] .results-container,
+:root[data-theme='light'] .review-container,
+:root[data-theme='light'] .results-screen,
+:root[data-theme='light'] .theory-results-container {
   background: #f8fafc !important;
   color: #0f172a !important;
 }
 
-.background-overlay {
+:root[data-theme='light'] .background-overlay {
   display: none !important;
 }
 
-.landing-nav,
-.exam-header,
-.header,
-.results-header,
-.review-header,
-.question-header {
+:root[data-theme='light'] .landing-nav,
+:root[data-theme='light'] .exam-header,
+:root[data-theme='light'] .header,
+:root[data-theme='light'] .results-header,
+:root[data-theme='light'] .review-header,
+:root[data-theme='light'] .question-header {
   background: #ffffff !important;
   border-bottom: 1px solid #e5e7eb !important;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
 }
 
-.logo,
-.app-title,
-.nav-logo-text,
-.question-exam-title,
-.review-title,
-.results-title-section h1,
-.title,
-.hero-title {
+:root[data-theme='light'] .logo,
+:root[data-theme='light'] .app-title,
+:root[data-theme='light'] .nav-logo-text,
+:root[data-theme='light'] .question-exam-title,
+:root[data-theme='light'] .review-title,
+:root[data-theme='light'] .results-title-section h1,
+:root[data-theme='light'] .title,
+:root[data-theme='light'] .hero-title {
   color: #0f172a !important;
   text-shadow: none !important;
 }
 
-.subtitle,
-.hero-subtitle,
-.question-subtitle,
-.review-subtitle,
-.results-subtitle,
-.results-title-section p {
+:root[data-theme='light'] .subtitle,
+:root[data-theme='light'] .hero-subtitle,
+:root[data-theme='light'] .question-subtitle,
+:root[data-theme='light'] .review-subtitle,
+:root[data-theme='light'] .results-subtitle,
+:root[data-theme='light'] .results-title-section p {
   color: #475467 !important;
   text-shadow: none !important;
 }
 
-.form-card,
-.content-area,
-.welcome-section,
-.subject-card,
-.mock-option,
-.stat-card,
-.performance-card,
-.activity-list,
-.practice-card,
-.year-selection-card,
-.question-card,
-.instruction-card,
-.summary-card,
-.score-card,
-.question-review-card,
-.theory-question-card,
-.marking-scheme-card,
-.quick-nav-grid,
-.theory-quick-nav,
-.detailed-results,
-.progress-container,
-.question-navigator-card,
-.quiz-instructions-container {
+:root[data-theme='light'] .form-card,
+:root[data-theme='light'] .content-area,
+:root[data-theme='light'] .welcome-section,
+:root[data-theme='light'] .subject-card,
+:root[data-theme='light'] .mock-option,
+:root[data-theme='light'] .stat-card,
+:root[data-theme='light'] .performance-card,
+:root[data-theme='light'] .activity-list,
+:root[data-theme='light'] .practice-card,
+:root[data-theme='light'] .year-selection-card,
+:root[data-theme='light'] .question-card,
+:root[data-theme='light'] .instruction-card,
+:root[data-theme='light'] .summary-card,
+:root[data-theme='light'] .score-card,
+:root[data-theme='light'] .question-review-card,
+:root[data-theme='light'] .theory-question-card,
+:root[data-theme='light'] .marking-scheme-card,
+:root[data-theme='light'] .quick-nav-grid,
+:root[data-theme='light'] .theory-quick-nav,
+:root[data-theme='light'] .detailed-results,
+:root[data-theme='light'] .progress-container,
+:root[data-theme='light'] .question-navigator-card,
+:root[data-theme='light'] .quiz-instructions-container {
   background: #ffffff !important;
   border: 1px solid #e5e7eb !important;
   color: #0f172a !important;
 }
 
-.subject-title,
-.mock-title,
-.stat-title,
-.section-title,
-.welcome-title,
-.performance-title,
-.activity-title,
-.practice-title,
-.year-selection-title,
-.instruction-title,
-.score-card-title,
-.question-header h2,
-.question-number {
+:root[data-theme='light'] .subject-title,
+:root[data-theme='light'] .mock-title,
+:root[data-theme='light'] .stat-title,
+:root[data-theme='light'] .section-title,
+:root[data-theme='light'] .welcome-title,
+:root[data-theme='light'] .performance-title,
+:root[data-theme='light'] .activity-title,
+:root[data-theme='light'] .practice-title,
+:root[data-theme='light'] .year-selection-title,
+:root[data-theme='light'] .instruction-title,
+:root[data-theme='light'] .score-card-title,
+:root[data-theme='light'] .question-header h2,
+:root[data-theme='light'] .question-number {
   color: #0f172a !important;
 }
 
-.subject-description,
-.mock-description,
-.practice-description,
-.year-selection-subtitle,
-.welcome-subtitle,
-.stat-subtitle,
-.activity-date,
-.question-preview,
-.tier-description {
+:root[data-theme='light'] .subject-description,
+:root[data-theme='light'] .mock-description,
+:root[data-theme='light'] .practice-description,
+:root[data-theme='light'] .year-selection-subtitle,
+:root[data-theme='light'] .welcome-subtitle,
+:root[data-theme='light'] .stat-subtitle,
+:root[data-theme='light'] .activity-date,
+:root[data-theme='light'] .question-preview,
+:root[data-theme='light'] .tier-description {
   color: #475467 !important;
 }
 
-.option,
-.option-review,
-.mcq-option-label,
-.dropdown,
-.year-selection-select,
-.question-selector,
-.form-input,
-.form-select,
-.theory-textarea {
+:root[data-theme='light'] .option,
+:root[data-theme='light'] .option-review,
+:root[data-theme='light'] .mcq-option-label,
+:root[data-theme='light'] .dropdown,
+:root[data-theme='light'] .year-selection-select,
+:root[data-theme='light'] .question-selector,
+:root[data-theme='light'] .form-input,
+:root[data-theme='light'] .form-select,
+:root[data-theme='light'] .theory-textarea {
   background: #ffffff !important;
   border: 1px solid #d8e0ea !important;
   color: #0f172a !important;
 }
 
-.theme-toggle-button {
+:root[data-theme='light'] .theme-toggle-button {
   background: #ffffff !important;
   color: #334155 !important;
   border-color: #d8e0ea !important;

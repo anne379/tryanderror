@@ -185,7 +185,7 @@ export const MockExamResults = ({ subject, year, userAnswers, onReturnToDashboar
         <header className="results-header">
           <div className="header-content">
             <h1 className="app-title">
-              <img src="/lumi-logo.png" alt="Lumi" style={{ width: '28px', height: '28px', marginRight: '8px', verticalAlign: 'middle' }} />
+              <img src="/logo.png" alt="Lumi" style={{ width: '28px', height: '28px', marginRight: '8px', verticalAlign: 'middle' }} />
               Lumi
             </h1>
             <div className="profile-icon"><HiUserCircle /></div>

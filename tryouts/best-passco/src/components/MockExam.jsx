@@ -34,7 +34,7 @@ export const MockExamSubjects = ({ onSubjectSelect, onBackToDashboard }) => {
       <header className="header">
         <div className="header-content">
           <h1 className="app-title">
-            <img src="/lumi-logo.png" alt="Lumi" style={{ width: '28px', height: '28px', marginRight: '8px', verticalAlign: 'middle' }} />
+            <img src="/logo.png" alt="Lumi" style={{ width: '28px', height: '28px', marginRight: '8px', verticalAlign: 'middle' }} />
             Lumi
           </h1>
           <div className="profile-icon"><HiUserCircle /></div>
@@ -108,7 +108,7 @@ export const MockExamYear = ({ subject, onYearSelect, onBack }) => {
       <header className="header">
         <div className="header-content">
           <h1 className="app-title">
-            <img src="/lumi-logo.png" alt="Lumi" style={{ width: '28px', height: '28px', marginRight: '8px', verticalAlign: 'middle' }} />
+            <img src="/logo.png" alt="Lumi" style={{ width: '28px', height: '28px', marginRight: '8px', verticalAlign: 'middle' }} />
             Lumi
           </h1>
           <div className="profile-icon"><HiUserCircle /></div>

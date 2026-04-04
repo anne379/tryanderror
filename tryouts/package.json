@@ -9,7 +9,6 @@
   "dependencies": {
     "@clerk/clerk-sdk-node": "^4.13.23",
     "@google/generative-ai": "^0.24.1",
-    "@rolldown/binding-darwin-arm64": "^1.0.0-rc.12",
     "@supabase/supabase-js": "^2.77.0",
     "@tailwindcss/vite": "^4.2.2",
     "bcryptjs": "^3.0.3",

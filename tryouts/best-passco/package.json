@@ -11,8 +11,11 @@
   },
   "dependencies": {
     "@clerk/clerk-react": "^5.42.1",
+    "@tailwindcss/vite": "^4.2.2",
     "@tinymce/tinymce-react": "^6.3.0",
     "better-react-mathjax": "^2.3.0",
+    "framer-motion": "^12.38.0",
+    "lucide-react": "^1.7.0",
     "mathjax": "^4.0.0",
     "mathlive": "^0.108.2",
     "mathquill": "^0.10.1-a",
@@ -24,6 +27,7 @@
     "react-paystack": "^6.0.0",
     "react-quill": "^2.0.0",
     "react-router-dom": "^7.8.0",
+    "tailwindcss": "^4.2.2",
     "tinymce": "^8.1.2"
   },
   "devDependencies": {
